@@ -1,0 +1,20 @@
+# Залежності та згенероване
+node_modules/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+
+# Секрети й ключі підпису
+.env
+.env.*
+*.keystore
+*.jks
+.git-credentials
+
+# Системне
+.DS_Store
+Thumbs.db
+.idea/

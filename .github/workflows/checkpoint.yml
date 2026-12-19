@@ -1,0 +1,39 @@
+name: checkpoint
+
+# Створює точки відновлення (тег + реліз) з рядків checkpoints.txt.
+on:
+  push:
+    branches: [main]
+    paths: [checkpoints.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create missing checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          grep -v '^\s*#' checkpoints.txt | grep -v '^\s*$' | while read -r tag ref desc; do
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              echo "skip $tag (exists)"
+              continue
+            fi
+            if [ "$ref" = "HEAD" ]; then ref="$GITHUB_SHA"; fi
+            sha=$(git rev-parse --verify "$ref^{commit}")
+            git tag -a "$tag" "$sha" -m "$desc"
+            git push origin "refs/tags/$tag"
+            gh release create "$tag" --title "$tag" --notes "$desc"$'\n\n'"Commit: $sha" --verify-tag
+            echo "created $tag -> $sha"
+          done
