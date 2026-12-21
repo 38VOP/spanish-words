@@ -78,7 +78,7 @@ jobs:
           keytool -genkeypair -keystore test.p12 -storepass testtest -alias t -keyalg RSA -dname CN=test -validity 2
           signer=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           "$signer" sign --ks test.p12 --ks-pass pass:testtest --out new.apk dist/*-unsigned.apk
-          git show c7b4327:app-debug.apk > old.apk
+          git show c7b4327:android/app/build/outputs/apk/debug/app-debug.apk > old.apk
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -110,6 +110,10 @@ jobs:
         with:
           name: spanish-words-apk
           path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: screens-*
+          path: screens
       # Чернетку бачить лише власник репо. Опублікований реліз workflow не змінює.
       - name: Attach to draft release
         env:
@@ -124,4 +128,5 @@ jobs:
             echo "$tag уже опубліковано, пропускаю"
             exit 0
           fi
-          gh release upload "$tag" dist/*.apk --clobber
+          (cd screens && zip -qr ../dist/screens.zip .)
+          gh release upload "$tag" dist/* --clobber
