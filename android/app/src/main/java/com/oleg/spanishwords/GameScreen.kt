@@ -33,8 +33,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.oleg.spanishwords.game.ALL_WORDS
 import com.oleg.spanishwords.game.Flash
@@ -210,5 +212,13 @@ private fun Label(
 ) = BasicText(
     text,
     modifier,
-    TextStyle(color = color, fontSize = size.sp, fontWeight = weight, textAlign = TextAlign.Center),
+    TextStyle(
+        color = color,
+        fontSize = size.sp,
+        fontWeight = weight,
+        textAlign = TextAlign.Center,
+        // Стала висота рядка: інакше екран підстрибує, коли з'являється значок збереження.
+        lineHeight = 1.172.em,
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    ),
 )
