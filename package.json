@@ -1,0 +1,16 @@
+{
+  "name": "spanish-words",
+  "private": true,
+  "description": "Android-обгортка Capacitor для Spanish Words",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.mjs",
+    "sync": "npm run prepare:www && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11"
+  }
+}
