@@ -7,13 +7,14 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.oleg.spanishwords.game.GameEngine
+import com.oleg.spanishwords.game.GameState
 import com.oleg.spanishwords.game.Side
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class GameViewModel(app: Application) : AndroidViewModel(app) {
     private val speaker = Speaker(app)
-    private val engine = GameEngine(
+    private val engine: GameEngine = GameEngine(
         store = PrefsProgressStore(app, viewModelScope),
         speak = speaker::speak,
         now = System::currentTimeMillis,
@@ -26,7 +27,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         onChange = { state = it },
     )
 
-    var state by mutableStateOf(engine.state)
+    var state: GameState by mutableStateOf(engine.state)
         private set
 
     fun reload() = engine.reload()

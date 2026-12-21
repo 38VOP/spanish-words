@@ -62,7 +62,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 23, target: default }
+          - { api: 24, target: default }
           - { api: 35, target: google_apis }
     steps:
       - uses: actions/checkout@v4

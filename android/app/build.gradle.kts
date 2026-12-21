@@ -12,7 +12,7 @@ android {
     defaultConfig {
         // Не com.oleg.spanishwords: стара HTML-апка лишається поруч разом зі своїм прогресом.
         applicationId = "com.oleg.spanishwords.app"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
         versionName = appVersion
         // 2.3 -> 20300, 2.3.1 -> 20301

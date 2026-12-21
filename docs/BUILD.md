@@ -1,7 +1,7 @@
 # Збірка APK
 
 1. Підняти `appVersion` в `android/gradle.properties`, додати запис у `CHANGELOG.md`. Версія на екрані, в Android та в імені файлу береться звідти.
-2. Workflow [`android.yml`](../.github/workflows/android.yml) на кожен PR і злиття в `main`, що змінює `android/`: тести, збірка, перевірка на емуляторах Android 6 і 15.
+2. Workflow [`android.yml`](../.github/workflows/android.yml) на кожен PR і злиття в `main`, що змінює `android/`: тести, збірка, перевірка на емуляторах Android 7 і 15.
 3. `Spanish-Words-vX.Y-unsigned.apk` лежить у чернетці релізу `vX.Y` (Releases, видно лише власнику) і в артефактах запуску.
 4. APK підписується ключем поза GitHub: репо публічне, ключ у нього не потрапляє. Готовий `Spanish-Words-vX.Y.apk` замінює непідписаний файл у релізі, після чого реліз публікується.
 
