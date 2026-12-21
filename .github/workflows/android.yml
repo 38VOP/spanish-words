@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # чернетка релізу
 
 jobs:
   build:
@@ -51,3 +51,20 @@ jobs:
           name: spanish-words-apk
           path: dist/*.apk
           if-no-files-found: error
+
+      # Чернетку бачить лише власник репо. Опублікований реліз workflow не змінює.
+      - name: Attach to draft release
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          tag=v$(grep -oP 'APP_VERSION = "v\K[0-9.]+' index.html)
+          if ! draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
+            gh release create "$tag" --draft --target "$SHA" --title "Spanish Words $tag" --notes "Збірка з коміту $SHA"
+          elif [ "$draft" != true ]; then
+            echo "$tag уже опубліковано, пропускаю"
+            exit 0
+          fi
+          gh release upload "$tag" dist/*.apk --clobber
