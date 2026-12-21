@@ -7,7 +7,7 @@ val appVersion = providers.gradleProperty("appVersion").get()
 
 android {
     namespace = "com.oleg.spanishwords"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         // Не com.oleg.spanishwords: стара HTML-апка лишається поруч разом зі своїм прогресом.
