@@ -63,7 +63,8 @@ def tap(node):
 
 
 def launch(package):
-    adb("shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1")
+    # Не monkey: він на виході змінює системні налаштування повороту.
+    adb("shell", "am", "start", "-W", "-n", f"{package}/{OLD}.MainActivity")
 
 
 def saved():
@@ -139,18 +140,25 @@ adb("shell", "settings put system user_rotation 0")
 time.sleep(4)
 ok("поворот екрана не скидає гру")
 
-adb("shell", "am", "force-stop", NEW)
-launch(NEW)
-found = wait_text("Натисни пару слів")
-assert saved() == expected
-uk, node = next(iter(cards(found)[0].items()))
-tap(node)
-time.sleep(0.3)
-tap(cards(found)[1][ES[uk]])
-time.sleep(3)
-expected[uk] = {"correct": expected.get(uk, {}).get("correct", 0) + 1, "wrong": expected.get(uk, {}).get("wrong", 0)}
-assert saved() == expected, saved()
-ok("після повного закриття прогрес на місці й росте далі")
+for attempt in range(1, 6):
+    adb("shell", "am", "force-stop", NEW)
+    adb("logcat", "-c", check=False)
+    launch(NEW)
+    found = wait_text("Натисни пару слів")
+    assert saved() == expected
+    left, right = cards(found)
+    uk = next(w for w in left if ES[w] != "mañana")
+    tap(left[uk])
+    time.sleep(0.3)
+    tap(right[ES[uk]])
+    time.sleep(2)
+    was = expected.get(uk, {"correct": 0, "wrong": 0})
+    expected[uk] = {"correct": was["correct"] + 1, "wrong": was["wrong"]}
+    if saved() != expected:
+        shot("failure")
+        print(adb("logcat", "-d", "-v", "time", check=False)[-15000:])
+        raise SystemExit(f"запуск {attempt}: «{uk}» не зараховано. Було: {found}. Стало: {nodes()}")
+ok("після повного закриття прогрес на місці й росте далі, 5 разів поспіль")
 
 adb("shell", "am", "force-stop", NEW)
 full = {w: {"correct": 10, "wrong": 0, "lastReview": int(time.time() * 1000)} for w in list(ES)[:24]}
