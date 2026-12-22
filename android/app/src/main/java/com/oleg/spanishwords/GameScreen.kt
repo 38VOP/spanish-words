@@ -29,14 +29,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.oleg.spanishwords.game.ALL_WORDS
 import com.oleg.spanishwords.game.Flash
@@ -129,9 +128,11 @@ private fun Counters(state: GameState) {
             SaveStatus.SAVING -> "💾"
             SaveStatus.SAVED -> "✓"
             SaveStatus.ERROR -> "⚠️"
-            SaveStatus.NONE -> ""
+            // Невидимий «✓» тримає висоту рядка: інакше екран підстрибує, коли значок з'являється.
+            SaveStatus.NONE -> "✓"
         }
-        Label(icon, if (state.saveStatus == SaveStatus.ERROR) Red else Green, 13, Modifier.widthIn(min = 18.dp))
+        val hidden = if (state.saveStatus == SaveStatus.NONE) Modifier.alpha(0f).clearAndSetSemantics {} else Modifier
+        Label(icon, if (state.saveStatus == SaveStatus.ERROR) Red else Green, 13, hidden.widthIn(min = 18.dp))
     }
 }
 
@@ -212,13 +213,5 @@ private fun Label(
 ) = BasicText(
     text,
     modifier,
-    TextStyle(
-        color = color,
-        fontSize = size.sp,
-        fontWeight = weight,
-        textAlign = TextAlign.Center,
-        // Стала висота рядка: інакше екран підстрибує, коли з'являється значок збереження.
-        lineHeight = 1.172.em,
-        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-    ),
+    TextStyle(color = color, fontSize = size.sp, fontWeight = weight, textAlign = TextAlign.Center),
 )
