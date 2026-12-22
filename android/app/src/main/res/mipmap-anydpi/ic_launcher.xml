@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7: та сама іконка без адаптивної форми. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/icon_background"
+        android:pathData="M54,8 A46,46 0 1,1 53.99,8 Z" />
+    <path
+        android:pathData="M42,72 V46 M42,54 C42,48 47,45.5 53,45.5 C61,45.5 66,49.5 66,57 V72"
+        android:strokeColor="@color/icon_letter"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="7.5" />
+    <path
+        android:pathData="M43,35.5 C46,30.5 50,31.5 54,34 C58,36.5 62,37.5 65,32.5"
+        android:strokeColor="@color/icon_letter"
+        android:strokeLineCap="round"
+        android:strokeWidth="5.5" />
+</vector>
