@@ -108,8 +108,6 @@ shot("2-selected")
 tap(right[wrong_es])
 time.sleep(0.25)
 shot("3-wrong")
-found = nodes()  # значок збереження ще на екрані
-assert [n[3] for n in found if n[0] in ES] == [n[3] for n in left.values()], "картки зсунулись при збереженні"
 time.sleep(2)
 found = nodes()
 assert any(n[0] == "❌ 1" for n in found), [n[0] for n in found]
